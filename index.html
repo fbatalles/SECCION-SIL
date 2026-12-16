@@ -1,0 +1,31 @@
+<!doctype html><html lang="es-CL"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sección de SIL</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff4fa;color:#122b48;font:16px system-ui;--card:white;--muted:#516681;--line:#dce5ef}body.dark{background:#09182a;color:#f5f9ff;--card:#162a42;--muted:#bdd0e5;--line:#304860;color-scheme:dark}
+header{background:radial-gradient(ellipse at 92% 95%,#135b95,transparent 55%),linear-gradient(115deg,#0d325f,#071e3b);color:white;padding:26px 0 110px}section,main{width:min(91%,1220px);margin:auto}nav,.intro,footer{display:flex;align-items:center;justify-content:space-between;gap:18px}nav{border-bottom:1px solid #ffffff26;padding-bottom:24px;font-size:12px;letter-spacing:2px;font-weight:700}strong:before{content:'';display:inline-block;width:34px;height:5px;background:linear-gradient(90deg,#50baff 55%,#ff696c 55%);margin:0 12px 2px 0}
+button,input{border:1px solid #ffffff45;background:#ffffff12;color:white;border-radius:12px;padding:12px 16px;font:inherit;letter-spacing:0}button{cursor:pointer}button:hover{background:#ffffff29}.intro{margin-top:44px;align-items:end}h1{font-size:clamp(36px,5vw,54px);letter-spacing:-2px;margin:0 0 8px}p{margin:0;line-height:1.6;color:#d5e4f7}input{width:320px;max-width:100%;padding-left:44px}input::placeholder{color:#dfedff}label{position:relative}label svg{position:absolute;left:14px;top:14px;width:20px}
+main{margin-top:-64px}#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}a{background:var(--card);color:inherit;text-decoration:none;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 22px #06183210;transition:transform .2s}a:hover{transform:translateY(-5px)}a:before{content:'';width:75px;height:5px;background:var(--accent)}article{padding:24px;flex:1}svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}i{display:grid;place-items:center;width:50px;height:50px;color:var(--accent);background:color-mix(in srgb,currentColor 11%,transparent);border-radius:14px}h2{font-size:20px;line-height:1.25;letter-spacing:-.55px;margin:22px 0 12px}article p,footer{color:var(--muted);font-size:14px}b{border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:16px 24px;color:var(--accent);font-size:14px}b svg{width:19px}footer{margin:35px 0}a[hidden]{display:none}.dark a{--accent:var(--light)!important}
+@media(max-width:1050px){#grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:750px){.intro{align-items:start;flex-direction:column}label,input{width:100%}nav{letter-spacing:1px}}@media(max-width:550px){#grid{grid-template-columns:1fr}nav{font-size:10px}button{padding:10px}footer{flex-wrap:wrap}}
+</style>
+<header><section><nav><strong>PORTAL DE APLICATIVOS</strong><button id="theme">☾　Modo oscuro</button></nav><div class="intro"><div><h1>Sección de SIL</h1><p>Selecciona una herramienta para abrirla en una nueva pestaña.</p></div><label><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="search" type="search" placeholder="Buscar aplicativo…" aria-label="Buscar aplicativo"></label></div></section></header>
+<main><div id="grid"></div><footer><span id="count" role="status">4 aplicativos</span><span>Subsidio por Incapacidad Laboral</span></footer></main>
+<script>
+const urls=[
+  "https://fbatalles.github.io/DASHBOARD-REQUERIMIENTOS-SUSESO/",
+  "https://fbatalles.github.io/REPOSO-LABORAL-ACUMULADO/",
+  "https://fbatalles.github.io/REGISTRO-CERTIFICADOS-RRPP/",
+  "https://fbatalles.github.io/STOCK-RELIQUIDACIONES-ISL-PEC/"
+];
+const apps=[
+['Requerimientos SUSESO','Consulta el panel de requerimientos y revisa el avance de las respuestas.','#1e62b9','#80bcff','M3 3v18h18M8 16v-5m5 5V5m5 11V8'],
+['Reposo laboral acumulado','Revisa los períodos de reposo laboral y el total de días acumulados.','#087869','#6bdfc8','M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4m10-4v4M3 10h18M8 15h2m4 0h2'],
+['Registro de certificados RRPP','Registra y consulta los certificados de reposo prolongado.','#7447b4','#c4a5ff','M14 2H5v20h14V7l-5-5v5h5M9 11h6m-6 5 2 2 4-4'],
+['Stock de reliquidaciones','Consulta las reliquidaciones pendientes de ISL-PEC y revisa su estado.','#ad550d','#ffb476','M3 6l9-4 9 4-9 4zM3 12l9 4 9-4M3 18l9 4 9-4']];
+const el=id=>document.getElementById(id);
+const icon=d=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>';
+apps.forEach(([title,desc,color,light,path],j)=>{
+const a=document.createElement('a');a.href=urls[j];a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='--accent:'+color+';--light:'+light;
+a.innerHTML='<article><i>'+icon(path)+'</i><h2>'+title+'</h2><p>'+desc+'</p></article><b>Abrir aplicativo'+icon('M5 19 19 5M6 5h13v13')+'</b>';el('grid').append(a)});
+const clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+el('search').oninput=e=>{let n=0;for(const a of document.links){a.hidden=!clean(a.textContent+' '+a.href).includes(clean(e.target.value));if(!a.hidden)n++}el('count').textContent=n?n+(n===1?' aplicativo':' aplicativos'):'Sin resultados. Prueba con otro nombre.'};
+el('theme').onclick=e=>e.currentTarget.textContent=document.body.classList.toggle('dark')?'☀　Modo claro':'☾　Modo oscuro';
+</script></html>
